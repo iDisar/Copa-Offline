@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copa Offline | Torneo de Fútbol 5 Juvenil</title>
+  <meta name="description" content="Copa Offline - Torneo de Fútbol 5 Juvenil en Universidad ICEL Tlalpan. 10 de enero de 2027. $2,500 MXN para el campeón." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#inicio" class="logo">COPA <span>OFFLINE</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#formato">Formato</a>
+        <a href="#equipos">Equipos</a>
+        <a href="#rol">Rol de Juegos</a>
+        <a href="#tabla">Posiciones</a>
+        <a href="#reglamento">Reglamento</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Portada / Inicio -->
+  <section id="inicio" class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-content">
+      <span class="badge">FÚTBOL 5 JUVENIL • 10 DE ENERO 2027</span>
+      <h1 class="hero-title">COPA <span>OFFLINE</span></h1>
+      <p class="hero-subtitle">Universidad ICEL Tlalpan • La calle se juega en la cancha</p>
+
+      <!-- Premio destacado -->
+      <div class="prize-box">
+        <span class="prize-label">PREMIO AL CAMPEÓN</span>
+        <span class="prize-amount">$2,500 MXN</span>
+      </div>
+
+      <!-- Cuenta regresiva principal -->
+      <div class="countdown-wrapper">
+        <p class="countdown-title">Falta para el silbatazo inicial:</p>
+        <div class="countdown" id="torneoCountdown">
+          <div class="time-box"><span id="t-days">00</span><small>Días</small></div>
+          <div class="time-box"><span id="t-hours">00</span><small>Horas</small></div>
+          <div class="time-box"><span id="t-minutes">00</span><small>Min</small></div>
+          <div class="time-box"><span id="t-seconds">00</span><small>Seg</small></div>
+        </div>
+      </div>
+
+      <!-- Botones principales -->
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="openSorteoBtn">🎥 Sorteo</button>
+        <a href="#equipos" class="btn btn-outline">Ver Equipos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal / Ventana del Sorteo -->
+  <div class="modal-overlay" id="sorteoModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeSorteoBtn" aria-label="Cerrar">&times;</button>
+      <span class="badge">EN VIVO POR YOUTUBE</span>
+      <h2>Sorteo de Grupos</h2>
+      <p>Viernes 8 de enero de 2027 • 8:00 PM</p>
+
+      <div class="countdown countdown-sm" id="sorteoCountdown">
+        <div class="time-box"><span id="s-days">00</span><small>Días</small></div>
+        <div class="time-box"><span id="s-hours">00</span><small>Horas</small></div>
+        <div class="time-box"><span id="s-minutes">00</span><small>Min</small></div>
+        <div class="time-box"><span id="s-seconds">00</span><small>Seg</small></div>
+      </div>
+
+      <a href="#" id="youtubeLink" class="btn btn-primary btn-full disabled-link" target="_blank" rel="noopener noreferrer">
+        Link de YouTube por definirse
+      </a>
+    </div>
+  </div>
+
+  <!-- Modal / Ventana de Equipo con Foto y Plantilla -->
+  <div class="modal-overlay" id="teamModal">
+    <div class="modal-card team-modal-card">
+      <button class="modal-close" id="closeTeamBtn" aria-label="Cerrar">&times;</button>
+      <div class="team-photo-box">
+        <img id="teamModalImg" src="" alt="Foto del equipo" />
+      </div>
+      <span class="badge" id="teamModalBadge">CUPO 1</span>
+      <h2 id="teamModalName">Por definirse</h2>
+      <ul class="team-modal-list" id="teamModalPlayers"></ul>
+    </div>
+  </div>
+
+  <!-- Sección Formato -->
+  <section id="formato" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Formato del <span>Torneo</span></h2>
+        <p>Dinámica directa, intensa y sin relleno hasta el campeonato.</p>
+      </div>
+
+      <div class="format-highlights">
+        <div class="format-pill">
+          <strong>2 Grupos</strong>
+          <span>de 3 equipos cada uno</span>
+        </div>
+        <div class="format-pill">
+          <strong>2 Partidos</strong>
+          <span>asegurados por equipo</span>
+        </div>
+        <div class="format-pill">
+          <strong>Top 2 Clasifican</strong>
+          <span>por grupo a fase final</span>
+        </div>
+        <div class="format-pill">
+          <strong>Fase Final</strong>
+          <span>2 Semifinales + Final</span>
+        </div>
+      </div>
+
+      <div class="bracket-flow">
+        <div class="bracket-stage">
+          <span class="stage-tag">FASE 1</span>
+          <h3>Grupos A y B</h3>
+          <p>3 equipos por grupo. Todos juegan 2 partidos para definir a los 2 clasificados.</p>
+        </div>
+        <div class="bracket-arrow">➔</div>
+        <div class="bracket-stage">
+          <span class="stage-tag">FASE 2</span>
+          <h3>2 Semifinales</h3>
+          <p>Cruces directos entre los mejores 2 de cada grupo. Ganador avanza.</p>
+        </div>
+        <div class="bracket-arrow">➔</div>
+        <div class="bracket-stage bracket-champion">
+          <span class="stage-tag">GRAN FINAL</span>
+          <h3>Campeón • $2,500</h3>
+          <p>Partido único por el título de la Copa Offline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Equipos (Protagonista) -->
+  <section id="equipos" class="section teams-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Equipos <span>Participantes</span></h2>
+        <p>6 cupos oficiales • Toca cualquier equipo para ver su foto y la plantilla con foto de cada jugador.</p>
+      </div>
+      <div class="teams-grid" id="teamsContainer"></div>
+    </div>
+  </section>
+
+  <!-- Sección Rol de Juegos -->
+  <section id="rol" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Rol de <span>Juegos</span></h2>
+        <p>Horarios, canchas y enfrentamientos oficiales de la Copa Offline.</p>
+      </div>
+      <div class="status-card" id="rolContainer">
+        <div class="status-icon">📅</div>
+        <h3>Por definirse</h3>
+        <p>El rol de juegos oficial se publicará después del sorteo del <strong>viernes 8 de enero a las 8:00 PM</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Tabla de Posiciones -->
+  <section id="tabla" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Tabla de <span>Posiciones</span></h2>
+        <p>Dos grupos de 3 equipos • Clasifican los 2 mejores de cada grupo.</p>
+      </div>
+      <div class="groups-grid" id="standingsGroups"></div>
+    </div>
+  </section>
+
+  <!-- Sección Reglamento -->
+  <section id="reglamento" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Reglamento <span>Oficial</span></h2>
+        <p>Consulta la vista previa aquí mismo o abre el PDF completo.</p>
+      </div>
+
+      <div class="pdf-card">
+        <div class="pdf-toolbar">
+          <div class="pdf-info">
+            <span class="pdf-icon">📄</span>
+            <div>
+              <h3>Reglamento_Copa_Offline.pdf</h3>
+              <small>Documento oficial del torneo</small>
+            </div>
+          </div>
+          <div class="pdf-actions">
+            <a href="docs/reglamento.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Abrir en otra pestaña
+            </a>
+            <a href="docs/reglamento.pdf" download="Reglamento_Copa_Offline.pdf" class="btn btn-primary">
+              Descargar PDF
+            </a>
+          </div>
+        </div>
+
+        <div class="pdf-preview-box">
+          <iframe src="docs/reglamento.pdf" title="Vista previa del Reglamento Copa Offline"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Ubicación -->
+  <section id="ubicacion" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Sede y <span>Ubicación</span></h2>
+        <p>Universidad ICEL Tlalpan • 10 de enero de 2027</p>
+      </div>
+      <div class="location-card">
+        <div class="location-info">
+          <h3>Universidad ICEL Tlalpan</h3>
+          <p>Abre la ruta directa en Google Maps para llegar sin complicaciones a las canchas el día del torneo.</p>
+          <a href="https://maps.app.goo.gl/juZKYZRme9GCqGdBA" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            📍 Abrir en Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>COPA OFFLINE</strong> • Torneo de Fútbol 5 Juvenil • 2027</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
