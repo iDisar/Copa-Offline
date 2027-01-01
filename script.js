@@ -20,7 +20,7 @@ const EQUIPOS = [
     ]
   },
   {
-    nombre: "Por definirse",
+    nombre: "Sport Matosoide fc",
     foto: "",
     jugadores: [
       { nombre: "Por definirse", foto: "" },
