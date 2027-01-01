@@ -14,7 +14,7 @@ const EQUIPOS = [
     jugadores: [
       { nombre: "Luis Sánchez Rodriguez", foto: "img/borreguitos-luis.jpg" },
       { nombre: "Sergio Becerril", foto: "img/borreguitos-sergio.jpg" },
-      { nombre: "Ricardo Gomez", foto: "img/borreguitos-ricardo.jpg" },
+      { nombre: "Ricardo Mendoza", foto: "img/borreguitos-ricardo.jpg" },
       { nombre: "Iker Sierra", foto: "img/borreguitos-iker.jpg" },
       { nombre: "Diego Zendejas", foto: "img/borreguitos-diego.jpg" }
     ]
